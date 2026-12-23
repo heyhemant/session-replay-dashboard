@@ -78,9 +78,11 @@ export async function toggleRemoteKillSwitch(enabled: boolean) {
 }
 
 export function frameUrl(sessionId: string, fileName: string): string {
-  return `${API_BASE}/v1/sessions/${encodeURIComponent(sessionId)}/frames/${encodeURIComponent(fileName)}`;
+  const base = `${API_BASE}/v1/sessions/${encodeURIComponent(sessionId)}/frames/${encodeURIComponent(fileName)}`;
+  return ADMIN_KEY ? `${base}?adminKey=${encodeURIComponent(ADMIN_KEY)}` : base;
 }
 
 export function videoStreamUrl(sessionId: string): string {
-  return `${API_BASE}/v1/sessions/${encodeURIComponent(sessionId)}/video`;
+  const base = `${API_BASE}/v1/sessions/${encodeURIComponent(sessionId)}/video`;
+  return ADMIN_KEY ? `${base}?adminKey=${encodeURIComponent(ADMIN_KEY)}` : base;
 }
