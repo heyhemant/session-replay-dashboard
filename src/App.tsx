@@ -190,8 +190,10 @@ export function App() {
 
       {error && (
         <div className="notice" style={{ borderColor: 'var(--red)', color: '#fca5a5' }}>
-          {error} — make sure the Dart backend is running on{' '}
-          <span className="mono">http://localhost:8080</span>.
+          {error} — backend target:{' '}
+          <span className="mono">
+            {import.meta.env.VITE_API_BASE_URL || window.location.origin}
+          </span>
         </div>
       )}
 
